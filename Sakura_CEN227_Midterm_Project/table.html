@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sakura | Menü Tablosu</title>
+    
+    <!-- Google Fontlar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #1d1216;
+            --bg-panel: rgba(44, 27, 34, 0.86);
+            --bg-card: rgba(56, 34, 43, 0.9);
+            --sakura: #f4a7be;
+            --sakura-soft: #fde2ea;
+            --bordeaux: #d47b96;
+            --bordeaux-bright: #e89ab2;
+            --gold: #f2c4ce;
+            --text: #fff7f9;
+            --muted: #dfbfc8;
+            --border: rgba(244, 167, 190, 0.28);
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --font-brand: 'Cinzel Decorative', serif;
+            --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background: radial-gradient(circle at top right, #4f2635 0%, #24141b 48%, #160c10 100%);
+            color: var(--text);
+            line-height: 1.65;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-top: 80px; /* Header yüksekliği kadar boşluk */
+        }
+
+        /* Düşen Sakura Yaprakları */
+        .petals { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+        .petal {
+            position: absolute; top: -30px; width: 14px; height: 10px;
+            border-radius: 100% 0 100% 0;
+            background: linear-gradient(135deg, var(--sakura-soft), var(--sakura));
+            box-shadow: 0 0 10px rgba(255, 158, 187, 0.45);
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0%   { transform: translate3d(0, -30px, 0) rotate(0deg); opacity: 0; }
+            12%  { opacity: 0.85; }
+            30%  { transform: translate3d(50px, 30vh, 0) rotate(120deg) rotateX(40deg); }
+            55%  { transform: translate3d(-30px, 58vh, 0) rotate(240deg) rotateY(60deg); }
+            80%  { transform: translate3d(60px, 85vh, 0) rotate(330deg); }
+            100% { transform: translate3d(-40px, 105vh, 0) rotate(420deg); opacity: 0; }
+        }
+
+        /* Üst Menü */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(31, 18, 24, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.9rem 6%;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.9rem;
+        }
+
+        .brand {
+            display: flex; align-items: center; gap: 0.75rem;
+            font-family: var(--font-brand);
+            font-size: 1.45rem; font-weight: 700; text-decoration: none;
+            color: var(--sakura-soft); letter-spacing: 0.12em;
+        }
+
+        .brand-badge {
+            width: 42px; height: 42px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--bordeaux), var(--sakura));
+            display: grid; place-items: center; font-size: 1.25rem; color: #fff;
+            transition: transform 0.6s var(--ease);
+        }
+        .brand:hover .brand-badge { transform: rotate(360deg) scale(1.1); }
+
+        nav { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+        nav a {
+            color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+            position: relative; padding-bottom: 3px; transition: color 0.25s;
+            white-space: nowrap;
+        }
+        nav a::after {
+            content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
+            background: linear-gradient(90deg, var(--sakura), var(--gold));
+            transform: scaleX(0); transform-origin: right; transition: transform 0.4s var(--ease);
+        }
+        nav a:hover, nav a.active, nav a:focus-visible { color: var(--sakura); outline: none; }
+        nav a:hover::after, nav a.active::after, nav a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+
+        /* Ana İçerik */
+        main { padding: 3rem 6%; max-width: 1400px; margin: 0 auto; position: relative; z-index: 2; }
+        .eyebrow {
+            color: var(--gold); text-transform: uppercase; letter-spacing: 0.12em;
+            font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 0.35rem;
+        }
+        h1 {
+            font-family: Georgia, serif; font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem;
+            background: linear-gradient(95deg, #ffffff 0%, #fff5f8 45%, var(--sakura-soft) 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.45));
+        }
+        p { color: var(--muted); max-width: 700px; margin-bottom: 2rem; font-size: 1.1rem; }
+
+        /* Panel ve Tablo */
+        .panel {
+            background: var(--bg-panel); backdrop-filter: blur(10px);
+            border: 1px solid var(--border); border-radius: 20px; padding: 2rem;
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+        .form-grid > div { display: flex; flex-direction: column; gap: 0.5rem; }
+        label { font-size: 0.9rem; color: var(--sakura-soft); font-weight: 600; }
+        input, select {
+            width: 100%; padding: 0.8rem; border-radius: 12px;
+            background: rgba(31, 18, 24, 0.85); border: 1px solid var(--border);
+            color: var(--text); font-family: inherit; font-size: 1rem; transition: border-color 0.3s;
+        }
+        input:focus, select:focus { outline: none; border-color: var(--sakura); }
+        input[type="search"] { -webkit-appearance: none; }
+        .muted { color: var(--muted); font-size: 0.9rem; margin-top: -1rem; margin-bottom: 1.5rem; }
+
+        /* Tablo Stilleri */
+        .table-wrap { overflow-x: auto; position: relative; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 800px; }
+        th, td { text-align: left; padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); color: var(--text); }
+        th {
+            background: rgba(255, 255, 255, 0.05); font-size: 0.85rem; text-transform: uppercase;
+            letter-spacing: 0.05em; color: var(--gold); font-weight: 700;
+        }
+        tbody tr:hover td { background: rgba(255, 255, 255, 0.03); }
+        .price { font-weight: 700; color: var(--gold); text-align: right; }
+        table a.btn {
+            display: inline-block; padding: 0.4rem 1rem; border-radius: 999px; font-size: 0.85rem;
+            font-weight: 600; text-decoration: none; transition: background 0.3s, color 0.3s;
+            background: rgba(244, 167, 190, 0.14); color: var(--sakura-soft); border: 1px solid var(--border);
+        }
+        table a.btn:hover { background: var(--sakura); color: #2c111b; border-color: transparent; }
+
+        /* Footer */
+        footer {
+            text-align: center; padding: 3rem 6%; color: var(--muted); font-size: 0.9rem;
+            border-top: 1px solid var(--border); background: #170d11; position: relative; z-index: 2;
+            margin-top: 3rem;
+        }
+
+        /* Mobil Uyumluluk */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.5rem; }
+            .form-grid { grid-template-columns: 1fr; gap: 1rem; }
+        }
+        @media (max-width: 600px) {
+            header { padding: 1rem 5%; justify-content: center; }
+            nav { justify-content: center; gap: 1rem; margin-top: 0.5rem; }
+            main { padding: 2rem 5%; }
+            h1 { font-size: 2rem; }
+            .panel { padding: 1rem; border-radius: 12px; }
+            th, td { padding: 0.8rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Düşen Sakura Efekti -->
+    <div class="petals" id="petals"></div>
+
+    <header>
+        <a class="brand" href="#">
+            <span class="brand-badge">桜</span>
+            <span>SAKURA</span>
+        </a>
+        <nav>
+            <a href="#" class="active">Menü Tablosu</a>
+            <a href="index.html">Ana Sayfa</a>
+        </nav>
+    </header>
+
+    <main>
+        <span class="eyebrow">Otantik Japon Lezzetleri</span>
+        <h1>Menü Tablosu</h1>
+        <p>
+            Menü öğelerini kategoriye göre filtreleyebilir ve ada göre arayabilirsiniz.
+        </p>
+
+        <div class="panel">
+            <div class="form-grid">
+                <div>
+                    <label for="search">Ürün ara</label>
+                    <input id="search" type="search" placeholder="Örn. ramen, nigiri...">
+                </div>
+                <div>
+                    <label for="category">Kategori</label>
+                    <select id="category">
+                        <option value="all">Tüm kategoriler</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="summary" class="muted"></p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ürün</th>
+                            <th>Kategori</th>
+                            <th>Açıklama</th>
+                            <th>Porsiyon</th>
+                            <th>Kalori</th>
+                            <th style="text-align: right;">Fiyat</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        © 2026 Sakura Japanese Restaurant — Tüm Hakları Saklıdır.
+    </footer>
+
+    <!-- Veri Seti -->
+    <script>
+        window.CATS = {
+            sushi: "Sushi & Sashimi",
+            ramen: "Ramen & Sıcaklar",
+            starter: "Başlangıçlar",
+            donburi: "Donburi & Izgara",
+            dessert: "Tatlılar",
+            drink: "İçecekler"
+        };
+        window.MENU = [
+            // 1-10: Sushi & Sashimi
+            { c: "sushi", n: "Salmon Nigiri (6 Adet)", p: 420, e: "🍣", h: 10, img: "https://pinchandswirl.com/wp-content/uploads/2025/08/Salmon-Nigiri-Featured-Image.jpg", portion: "6 Parça (180 g)", cal: "310 kcal", allergens: ["Balık", "Soya (Sos)"], note: "Somonu pirinç tarafıyla değil, balık tarafıyla hafifçe soya sosuna batırarak tüketmeniz önerilir.", d: "Norveç somonu dilimleri, özel sirkeli Japon pirinci ve taze rendelenmiş wasabi dokunuşu." },
+            { c: "sushi", n: "Sakura Dragon Roll (8 Adet)", p: 540, e: "🐉", h: 350, img: "https://cdn.shopify.com/s/files/1/0353/5621/files/Dragon_Rolls_1024x1024.jpg?v=1627460696", b: "chef", portion: "8 Parça (260 g)", cal: "490 kcal", allergens: ["Kabuklu Deniz Ürünü", "Glüten", "Susam", "Soya"], note: "Çıtır tempura karides ve kremamsı avokado dengesiyle şefimizin en çok tercih edilen imza tabağıdır.", d: "Çıtır karides tempura, avokado, unagi sos ve kavrulmuş susam ile servis edilen imza roll." },
+            { c: "sushi", n: "Şefin Sashimi Tabağı", p: 690, e: "🍱", h: 340, img: "https://popmenucloud.com/cdn-cgi/image/width=1920,height=1920,format=auto,fit=scale-down/zlpcybrs/65b046e8-92ef-43d1-ba1f-8c993c9e82ae.jpg", b: "chef", portion: "12 Dilim (240 g)", cal: "280 kcal", allergens: ["Balık"], note: "Pirinç içermez; balıkların doğal yağ dengesini hissetmek için dilimler arasında zencefil turşusu deneyin.", d: "Somon, orkinos ve levrekten oluşan 12 parça günlük taze sashimi seçkisi." },
+            { c: "sushi", n: "Tuna Nigiri (6 Adet)", p: 480, e: "🍣", h: 355, img: "https://res.cloudinary.com/hz3gmuqw6/image/upload/v1637267741/recipes/DSCF1821_6196b91c23f3d.jpg", portion: "6 Parça (185 g)", cal: "295 kcal", allergens: ["Balık", "Soya", "Glüten"], note: "Üzerine şefimiz tarafından fırçayla nikiri soya sosu sürülmüştür; ekstra sos eklemeden yiyebilirsiniz.", d: "Olgunlaştırılmış mavi yüzgeçli orkinos dilimleri, hafif soya fırçası ve taze zencefil ile." },
+            { c: "sushi", n: "Unagi Nigiri (4 Adet)", p: 560, e: "🍣", h: 25, img: "https://takestwoeggs.com/wp-content/uploads/2023/08/Unagi-Sushi-eel-sushi-takestwoeggs-sq.jpg", portion: "4 Parça (140 g)", cal: "270 kcal", allergens: ["Balık", "Soya", "Glüten", "Susam"], note: "Ilık servis edilir; sansho biberinin narenciye aroması tatlı unagi sosunu dengeler.", d: "Izgarada karamelize edilmiş yılan balığı, tatlı unagi sos ve toz biber dokunuşu." },
+            { c: "sushi", n: "California Roll (8 Adet)", p: 460, e: "🍙", h: 15, img: "https://images.immediate.co.uk/production/volatile/sites/30/2024/01/California-roll-a87199c.jpg", portion: "8 Parça (220 g)", cal: "360 kcal", allergens: ["Kabuklu Deniz Ürünü", "Balık Yumurtası", "Yumurta", "Susam"], note: "Çiğ balık içermediği için sushiye yeni başlayanlar için ideal bir başlangıç seçimidir.", d: "Yengeç çubuğu, avokado ve salatalık; dışı tobiko ile kaplanmış klasik inside-out roll." },
+            { c: "sushi", n: "Spicy Tuna Roll (8 Adet)", p: 520, e: "🌶️", h: 5, img: "https://thesushiman.com/wp-content/uploads/2024/12/Spicy-Tuna-Roll-1-scaled.jpg", b: "hot", portion: "8 Parça (235 g)", cal: "410 kcal", allergens: ["Balık", "Yumurta", "Glüten", "Susam"], note: "Orta-yüksek acılık seviyesine sahiptir; yanında soğuk Sencha veya Yuzu Limonata ile uyumludur.", d: "Acı mayonezli orkinos tartarı, çıtır tempura parçacıkları ve taze soğan." },
+            { c: "sushi", n: "Philadelphia Roll (8 Adet)", p: 500, e: "🍥", h: 330, img: "https://pickledplum.com/wp-content/uploads/2023/05/Philadelphia-roll-WP-thumb.jpg", portion: "8 Parça (240 g)", cal: "430 kcal", allergens: ["Balık", "Süt Ürünü", "Susam"], note: "Hafif tütsülenmiş somon ve krem peynir uyumuyla yumuşak içimli bir seçenektir.", d: "Füme somon, krem peynir ve salatalık; pürüzsüz ve dengeli bir lezzet." },
+            { c: "sushi", n: "Rainbow Roll (8 Adet)", p: 620, e: "🌈", h: 280, img: "https://thesushiman.com/wp-content/uploads/2024/08/Rainbow-Roll-Final-2-scaled.jpg", b: "chef", portion: "8 Parça (270 g)", cal: "450 kcal", allergens: ["Balık", "Kabuklu Deniz Ürünü", "Yumurta"], note: "Tek tabakta farklı deniz ürünlerini tatmak isteyen misafirlerimiz için hazırlanır.", d: "Üzeri somon, orkinos, levrek ve avokado dilimleriyle kaplı renkli roll." },
+            { c: "sushi", n: "Avokado Kappa Maki (8 Adet)", p: 340, e: "🥑", h: 130, img: "https://images.heb.com/is/image/HEBGrocery/002551010-3", b: "veg", portion: "8 Parça (170 g)", cal: "230 kcal", allergens: ["Susam"], note: "%100 bitkisel içeriklidir; glütensiz soya sosu talebinizi servis ekibimize iletebilirsiniz.", d: "Avokado, salatalık ve susamlı nori ile hazırlanan hafif vejetaryen maki." },
+            // 11-17: Ramen & Sıcaklar
+            { c: "ramen", n: "Hakata Tonkotsu Ramen", p: 480, e: "🍜", h: 20, img: "https://www.daisho.co.jp/english/wp-content/uploads/2021/10/%E3%80%901%E3%80%91%E5%8D%9A%E5%A4%9A%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3B02.jpg", b: "chef", portion: "1 Büyük Kase (620 ml)", cal: "740 kcal", allergens: ["Glüten", "Yumurta", "Soya", "Susam"], note: "Eriştelerin diriliğini koruması için servis edildiği ilk 5 dakika içinde tüketilmesi önerilir.", d: "14 saat ağır ateşte pişirilmiş zengin kemik suyu, el yapımı erişte, marine yumurta ve taze soğan." },
+            { c: "ramen", n: "Spicy Miso Ramen", p: 460, e: "🔥", h: 8, img: "https://images.food52.com/2tUhQ3dY2XiWEWrJLBxNDwPCwm8=/c0169432-fdef-4a4c-89f6-fc15c2ba41db--spicy-miso-ramen30.jpg", b: "hot", portion: "1 Büyük Kase (620 ml)", cal: "690 kcal", allergens: ["Glüten", "Soya", "Susam", "Yumurta"], note: "Fermente kırmızı miso ve kavrulmuş susam yağı derin bir umami tadı sunar.", d: "Kırmızı miso ezmesi, acı susam yağı, bambu filizi ve kavrulmuş mısır ile aromatik kase." },
+            { c: "ramen", n: "Shoyu Ramen", p: 450, e: "🍜", h: 30, img: "https://www.justonecookbook.com/wp-content/uploads/2023/04/Shoyu-Ramen-8308-I.jpg", portion: "1 Büyük Kase (600 ml)", cal: "610 kcal", allergens: ["Glüten", "Soya", "Yumurta"], note: "Daha hafif ve berrak et suyu sevenler için klasik Tokyo reçetesiyle hazırlanır.", d: "Soya bazlı berrak tavuk suyu, chashu dana, nori ve ince erişte ile geleneksel Tokyo usulü." },
+            { c: "ramen", n: "Tantanmen", p: 490, e: "🥢", h: 12, img: "https://gastroplant.com/wp-content/uploads/2022/01/210830_Vegan-Tan-Tan-Men-Ramen_1.jpg", b: "hot", portion: "1 Büyük Kase (620 ml)", cal: "760 kcal", allergens: ["Susam", "Glüten", "Soya", "Yer Fıstığı"], note: "Tahin ve kavrulmuş susam ezmesi sayesinde kadifemsi ve yoğun kıvamlı bir ramen çeşididir.", d: "Susam ve biber yağlı kremsi çorba, baharatlı dana kıyma ve bok choy." },
+            { c: "ramen", n: "Vejetaryen Miso Ramen", p: 420, e: "🍄", h: 100, img: "https://cdn.sunbasket.com/99a3a09b-b424-4e10-8536-dfdc7a7b8b6a.jpg", b: "veg", portion: "1 Büyük Kase (600 ml)", cal: "540 kcal", allergens: ["Glüten", "Soya", "Susam"], note: "Kurutulmuş shiitake mantarı ve kombu yosunu ile tamamen bitkisel umami suyu hazırlanır.", d: "Shiitake ve kombu suyunda miso, tofu, mısır ve mevsim sebzeleri." },
+            { c: "ramen", n: "Yaki Udon", p: 440, e: "🍝", h: 38, img: "https://www.justonecookbook.com/wp-content/uploads/2022/02/Yaki-Udon-3354.jpg", portion: "1 Porsiyon (380 g)", cal: "590 kcal", allergens: ["Glüten", "Soya", "Balık (Bonito)"], note: "Udon erişteleri yüksek ateşte hızlıca çevrilerek sebzelerin çıtırlığı korunur.", d: "Kalın buğday eriştesi, dana eti, lahana, havuç ve özel yaki sos ile wok tavada." },
+            { c: "ramen", n: "Tavuklu Soba Salatası", p: 380, e: "🥗", h: 90, img: "https://www.sidechef.com/recipe/a742b964-a506-4f7f-bb31-26a20213faf4.jpg?d=1408x1120", portion: "1 Porsiyon (340 g)", cal: "440 kcal", allergens: ["Karabuğday", "Susam", "Soya"], note: "Soğuk servis edilen ferahlatıcı karabuğday eriştesi, sıcak günlerde hafif bir ana öğündür.", d: "Soğuk buckwheat noodle, ızgara tavuk, salatalık ve susam-soya sosu." },
+            // 18-27: Başlangıçlar
+            { c: "starter", n: "Tavada Tavuklu Gyoza", p: 290, e: "🥟", h: 40, img: "https://cardamommagazine.com/wp-content/uploads/2021/04/chicken-gyoza.jpg", portion: "6 Adet (190 g)", cal: "320 kcal", allergens: ["Glüten", "Soya", "Susam"], note: "Alt yüzeyi döküm tavada çıtırlaştırılır, üst kısmı buharda pişirilir.", d: "Altı çıtır mühürlenmiş, içi sulu zencefilli Japon mantısı ve ponzu dip sos." },
+            { c: "starter", n: "Ebi Tempura (5 Adet)", p: 380, e: "🍤", h: 28, img: "https://takestwoeggs.com/wp-content/uploads/2023/09/Ebi-Tempura-Shrimp-Tempura-recipe-Takestwoeggs-1.jpg", portion: "5 Adet (200 g)", cal: "390 kcal", allergens: ["Kabuklu Deniz Ürünü", "Glüten", "Yumurta", "Soya"], note: "Buzlu suyla hazırlanan özel hamur sayesinde yağ çekmeden çıtır kalır.", d: "Hafif ve çıtır tempura hamuruyla kızartılmış jumbo karidesler, tentsuyu sos eşliğinde." },
+            { c: "starter", n: "Miso Çorbası", p: 180, e: "🥣", h: 45, img: "https://www.japanesefoodguide.com/wp-content/uploads/2021/08/miso-soup-1024x683.jpg", portion: "1 Kase (250 ml)", cal: "95 kcal", allergens: ["Soya", "Balık (Dashi)"], note: "Yemeğe başlarken mideyi hazırlayan geleneksel Japon çorbasıdır.", d: "Dashi, beyaz miso, tofu küpleri, wakame ve taze soğan." },
+            { c: "starter", n: "Edamame", p: 170, e: "🫛", h: 120, img: "https://static.vecteezy.com/system/resources/previews/071/335/200/large_2x/a-close-up-overhead-view-of-a-rustic-bowl-filled-with-freshly-steamed-edamame-sprinkled-with-coarse-sea-salt-photo.jpg", b: "veg", portion: "1 Kase (160 g)", cal: "180 kcal", allergens: ["Soya"], note: "Kabukları yenmez; taneleri sıyırarak deniz tuzu eşliğinde tüketilir.", d: "Buharda pişirilmiş yeşil soya fasulyesi, deniz tuzu ve limon dokunuşu." },
+            { c: "starter", n: "Agedashi Tofu", p: 240, e: "🧈", h: 50, img: "https://www.justonecookbook.com/wp-content/uploads/2022/06/Agedashi-Tofu-8416-I-2.jpg", b: "veg", portion: "4 Küp (210 g)", cal: "260 kcal", allergens: ["Soya", "Glüten"], note: "Dışı incecik çıtır, içi yumuşacık ipek tofudur; sıcak dashi sosunu çekmeden yenmelidir.", d: "Çıtır kızarmış ipek tofu, sıcak dashi sosu, rendelenmiş turp ve bonito." },
+            { c: "starter", n: "Takoyaki (6 Adet)", p: 320, e: "🐙", h: 18, img: "https://media.istockphoto.com/id/179634232/photo/takoyaki-octopus-balls-japanese-food.jpg?s=612x612&w=0&k=20&c=JBPi9E137cIRZozpX3hAuZ3cr7YB7C2kLelgUHNZjS4=", portion: "6 Top (220 g)", cal: "380 kcal", allergens: ["Yumuşakça (Ahtapot)", "Glüten", "Yumurta", "Balık"], note: "Osaka sokak lezzetlerinin klasiğidir; içi çok sıcak olduğundan dikkatli tüketiniz.", d: "Ahtapot dolgulu yuvarlak hamur toplar, takoyaki sos, Japon mayonezi ve oynayan bonito pulları." },
+            { c: "starter", n: "Tavuk Karaage", p: 330, e: "🍗", h: 35, img: "https://chasingcravings.com/wp-content/uploads/2023/07/2023-07-25-Hero-2-1.jpg", portion: "6 Parça (230 g)", cal: "450 kcal", allergens: ["Soya", "Yumurta", "Susam"], note: "Patates nişastası ile kaplandığı için glütensiz dokuda ekstra gevrek bir kaplama sunar.", d: "Soya ve zencefille marine edilmiş, patates nişastasıyla kızartılmış çıtır tavuk parçaları." },
+            { c: "starter", n: "Sebze Tempura", p: 260, e: "🍠", h: 60, img: "https://delizzious.com/wp-content/uploads/2021/03/vegetable-tempura-3-1.jpg", b: "veg", portion: "8 Parça (220 g)", cal: "310 kcal", allergens: ["Glüten", "Soya"], note: "Mevsim sebzeleriyle günlük olarak hazırlanır; paylaşım için uygundur.", d: "Tatlı patates, patlıcan, kabak ve mantardan oluşan hafif tempura tabağı." },
+            { c: "starter", n: "Yakitori Tavuk Şiş (3 Şiş)", p: 350, e: "🍢", h: 22, img: "https://www.justonecookbook.com/wp-content/uploads/2024/04/Yakitori-7831-I.jpg", portion: "3 Şiş (210 g)", cal: "340 kcal", allergens: ["Soya", "Glüten", "Susam"], note: "Binchotan kömüründe pişirildiği için hafif isli bir aromaya sahiptir.", d: "Kömür ızgarada tare sosla ballandırılmış tavuk but şişleri." },
+            { c: "starter", n: "Wakame Deniz Yosunu Salatası", p: 210, e: "🥬", h: 150, img: "https://www.grocery.coop/wp-content/uploads/2015/12/Wakame_Sesame_Salad_with_Pickled_Onion_Garnish_0-1200x801.jpg", b: "veg", portion: "1 Kase (150 g)", cal: "130 kcal", allergens: ["Susam", "Soya"], note: "Sushi tabaklarının yanında damağı tazeleyen düşük kalorili bir eşlikçidir.", d: "Susam yağı, pirinç sirkesi ve kavrulmuş susamla ferah deniz yosunu salatası." },
+            // 28-34: Donburi & Izgara
+            { c: "donburi", n: "Chirashi Don", p: 640, e: "🍚", h: 345, img: "https://thesushiman.com/wp-content/uploads/2012/01/Chirashi-don-Final-1-scaled.jpg", b: "chef", portion: "1 Kase (420 g)", cal: "620 kcal", allergens: ["Balık", "Yumurta", "Soya", "Susam"], note: "Sashimi ve sushi deneyimini tek bir kasede birleştiren şef spesiyalidir.", d: "Sushi pirinci üzerinde mevsimin taze sashimi çeşitleri, tamago ve ikura." },
+            { c: "donburi", n: "Teriyaki Tavuk Don", p: 420, e: "🍗", h: 30, img: "https://res.cloudinary.com/hellochef/image/upload/c_fit/q_auto/dpr_auto/xsliekgbhyhr52xlun2m?_a=E", portion: "1 Kase (440 g)", cal: "680 kcal", allergens: ["Soya", "Glüten", "Susam"], note: "Ev yapımı teriyaki sosumuz mirin ve soya ile ağır ateşte çektirilerek hazırlanır.", d: "Cam gibi parlak teriyaki sosuyla ızgara tavuk, buharda pirinç ve sote sebze." },
+            { c: "donburi", n: "Gyudon", p: 520, e: "🥩", h: 15, img: "https://twoplaidaprons.com/wp-content/uploads/2022/09/gyudon-in-bowl-thumbnail.jpg", portion: "1 Kase (450 g)", cal: "720 kcal", allergens: ["Soya", "Glüten"], note: "İncecik dilimlenmiş antrikot, soğanların doğal tatlılığıyla kısa sürede pişirilir.", d: "İnce dilimlenmiş dana, soğan ve dashi-soya sosuyla pişirilmiş geleneksel pirinç kasesi." },
+            { c: "donburi", n: "Unagi Don", p: 720, e: "🐍", h: 25, img: "https://cdn.media.amplience.net/i/japancentre/recipe-1434-unagi-don-grilled-eel-rice-bowl/Unagi-don-grilled-eel-rice-bowl?$poi$&w=700&h=410&sm=c&fmt=auto", b: "chef", portion: "1 Kase (410 g)", cal: "750 kcal", allergens: ["Balık", "Soya", "Glüten"], note: "Japonya'da enerji verici özel gün yemeği olarak bilinen geleneksel unaju stilindedir.", d: "Kömürde ızgara yılan balığı, tatlı unagi sos ve sansho biberi ile pirinç üzerinde." },
+            { c: "donburi", n: "Katsu Curry", p: 460, e: "🍛", h: 42, img: "https://japan.recipetineats.com/wp-content/uploads/2021/12/Katsu_Curry_7011bsq.jpg", portion: "1 Tabak (480 g)", cal: "830 kcal", allergens: ["Glüten", "Soya", "Yumurta"], note: "Japon körisi Hint körisinden daha tatlı, yoğun ve hafif baharatlı bir yapıdadır.", d: "Panko kaplı çıtır tavuk fileto, yumuşak Japon köri sosu ve pirinç." },
+            { c: "donburi", n: "Teriyaki Somon", p: 640, e: "🐟", h: 12, img: "https://www.justonecookbook.com/wp-content/uploads/2025/02/Teriyaki-Salmon-6912-I.jpg", portion: "1 Porsiyon (390 g)", cal: "640 kcal", allergens: ["Balık", "Soya", "Glüten", "Susam"], note: "Derisi çıtır, içi sulu kalacak şekilde orta pişmiş olarak servis edilir.", d: "Izgarada karamelize edilmiş somon fileto, sote bok choy ve susamlı pirinç." },
+            { c: "donburi", n: "Yakiniku Dana Tabağı", p: 780, e: "🔥", h: 5, img: "https://www.justonecookbook.com/wp-content/uploads/2023/09/Yakiniku-Don-2622-I.jpg", b: "chef", portion: "1 Porsiyon (430 g)", cal: "790 kcal", allergens: ["Soya", "Susam", "Glüten"], note: "Susam yağı ve armut püresiyle yumuşatılmış bonfile dilimleriyle hazırlanır.", d: "Marine edilmiş dana bonfile dilimleri, ızgara usulü, yanında kimchi ve pirinç." },
+            // 35-40: Tatlılar
+            { c: "dessert", n: "Uji Matcha Mochi (3 Adet)", p: 260, e: "🍡", h: 120, img: "https://thefruityjem.com/wp-content/uploads/2023/10/green-tea-mochi-ice-cream.jpg", portion: "3 Top (150 g)", cal: "290 kcal", allergens: ["Süt Ürünü", "Soya"], note: "Dondurma dolgulu olduğu için servis edildikten 2 dakika sonra en ideal yumuşaklığa ulaşır.", d: "Kyoto matcha çayı aromalı dondurma dolgulu geleneksel pirinç hamuru tatlısı." },
+            { c: "dessert", n: "Dorayaki", p: 230, e: "🥞", h: 30, img: "https://www.justonecookbook.com/wp-content/uploads/2027/03/Dorayaki-Japanese-Red-Bean-Pancake-3716-I.jpg", portion: "2 Adet (160 g)", cal: "340 kcal", allergens: ["Glüten", "Yumurta", "Bal"], note: "Kırmızı azuki fasulyesi ezmesi hafif tatlıdır; sıcak Hojicha çayıyla mükemmel eşleşir.", d: "İki yumuşak pankek arasında tatlı kırmızı fasulye (anko) ezmesi." },
+            { c: "dessert", n: "Taiyaki", p: 240, e: "🐟", h: 35, img: "https://www.sidechef.com/recipe/24b0904b-61f5-4754-b268-0ae5a4be7a09.jpg?d=1408x1120", portion: "1 Adet (170 g)", cal: "360 kcal", allergens: ["Glüten", "Yumurta", "Süt Ürünü"], note: "Sipariş üzerine sıcak kalıpta pişirilir; dışı çıtır, içi akışkandır.", d: "Balık şeklinde sıcak waffle, içinde vanilya kreması ya da çikolata." },
+            { c: "dessert", n: "Matcha Cheesecake", p: 310, e: "🍰", h: 110, img: "http://nioteas.com/cdn/shop/articles/20250812152413-matcha-20cheesecake-20recipe.webp?v=1755012258", portion: "1 Dilim (165 g)", cal: "410 kcal", allergens: ["Süt Ürünü", "Yumurta", "Glüten"], note: "Kyoto Uji bölgesinden gelen birinci hasat matcha tozu kullanılır.", d: "Yoğun kremalı, hafif acımsı matcha aromalı Japon usulü cheesecake." },
+            { c: "dessert", n: "Hanami Dango", p: 220, e: "🍡", h: 335, img: "https://www.chopstickchronicles.com/wp-content/uploads/2022/03/hanami-dango-11.jpg", portion: "2 Şiş (140 g)", cal: "250 kcal", allergens: ["Soya", "Glüten (Sos)"], note: "Bahar aylarında sakura ağaçları altında yenen geleneksel üç renkli pirinç tatlısıdır.", d: "Pembe, beyaz ve yeşil üç renkli pirinç unu topları, tatlı soya şerbeti ile." },
+            { c: "dessert", n: "Yuzu Sorbe", p: 200, e: "🍋", h: 55, img: "https://img.magnific.com/free-photo/yellow-ice-cream-served-glass_141793-853.jpg?semt=ais_hybrid&w=740&q=80", portion: "2 Top (130 g)", cal: "150 kcal", allergens: [], note: "Süt ürünü içermez; yoğun bir yemek sonrası damağı ferahlatmak için idealdir.", d: "Japon narenciyesi yuzu ile hazırlanmış ferahlatıcı, sütsüz sorbe." },
+            // 41-48: İçecekler
+            { c: "drink", n: "Sakura Iced Matcha", p: 195, e: "🍵", h: 135, img: "https://www.siftandsimmer.com/wp-content/uploads/2024/03/IMG_0921-4.jpg", b: "chef", portion: "350 ml", cal: "145 kcal", allergens: ["Süt Ürünü (İsteğe bağlı yulaf sütü)"], note: "Şef barımızın imza soğuk içeceğidir; yulaf sütü ile de hazırlanabilir.", d: "Tören sınıfı Japon yeşil çayı ve hafif kiraz çiçeği şurubuyla ferahlatıcı içecek." },
+            { c: "drink", n: "Sıcak Sencha", p: 120, e: "🍵", h: 140, img: "https://rareteacompany.com/cdn/shop/files/Rare-Tea-Company-Japanese-Sencha-1000x1000px-4.jpg?v=1753955771&width=1445", portion: "Demlik (400 ml)", cal: "5 kcal", allergens: [], note: "75°C ideal demleme sıcaklığında sunulur; ikinci demleme için sıcak water talep edebilirsiniz.", d: "Buharda işlenmiş taze Japon yeşil çayı, demlik servisi." },
+            { c: "drink", n: "Hojicha", p: 130, e: "☕", h: 28, img: "http://tucsontea.com/cdn/shop/files/SP-tucson-tea-company-hojicha-roasted-green-tea.jpg?v=1690485900", portion: "Demlik (400 ml)", cal: "5 kcal", allergens: [], note: "Kavrulduğu için kafein oranı çok düşüktür; akşam yemeklerinden sonra rahatlıkla içilebilir.", d: "Kavrulmuş yeşil çay; düşük kafeinli, dumanlı ve tatlımsı bir aroma." },
+            { c: "drink", n: "Ramune Soda", p: 150, e: "🫧", h: 195, img: "http://bokksu.com/cdn/shop/articles/shutterstock_1778411360_906b4112-1e2b-4495-a4f8-b1565ce19a88.jpg?v=1773681828", portion: "200 ml Şişe", cal: "85 kcal", allergens: [], note: "Şişe kapağındaki aparatla cam bilyeyi aşağı bastırarak açılır.", d: "Bilyeli şişesiyle ikonik Japon gazozu; klasik, çilek veya yuzu seçenekleriyle." },
+            { c: "drink", n: "Yuzu Limonata", p: 170, e: "🍋", h: 58, img: "https://streetsmartnutrition.com/wp-content/uploads/2025/04/Sparkling-Yuzu-Lemonade-05.jpg", portion: "350 ml", cal: "110 kcal", allergens: [], note: "Mandalin ve greyfurt arası aromaya sahip yuzu meyvesinden ev yapımı hazırlanır.", d: "Taze yuzu suyu, nane ve soda ile ferah limonata." },
+            { c: "drink", n: "Kiraz Çiçeği Soda", p: 175, e: "🌸", h: 335, img: "https://www.sunnysyrup.com/proimages/pb/recipe/popular-drink/44%20Cherry%20Blossoms%20Strawberry%20Soda%20(2).jpg", portion: "350 ml", cal: "105 kcal", allergens: [], note: "Tuzlanmış sakura yaprağı özütüyle hafif çiçeksi ve ferah bir içim sunar.", d: "Sakura şurubu, gül suyu notaları ve buz gibi soda." },
+            { c: "drink", n: "Junmai Sake (Sıcak/Soğuk)", p: 380, e: "🍶", h: 200, img: "http://www.sushisushi.co.uk/cdn/shop/articles/The-Ultimate-Guide-to-Sake-Ware.jpg?v=1788567466", portion: "180 ml Tokkuri", cal: "240 kcal", allergens: [], note: "Sashimi ile soğuk, ızgara ve yakitori çeşitleriyle ılık servis edilmesi önerilir.", d: "Yumuşak içimli, pirinç aromalı geleneksel sake; ısıtılmış ya da soğuk servis." },
+            { c: "drink", n: "Japon Birası", p: 220, e: "🍺", h: 45, img: "https://supercellar.ae/wp-content/uploads/2026/10/asahi-bottle-33cl.jpeg", portion: "330 ml Şişe", cal: "140 kcal", allergens: ["Glüten (Arpa)"], note: "Buz gibi soğutulmuş bardakta servis edilir; kızartma ve tempuralarla uyumludur.", d: "Kuru ve temiz içimli lager; sushi ve tempura ile mükemmel eşleşir." }
+        ];
+    </script>
+
+    <!-- JavaScript Kodları -->
+    <script>
+        // Düşen Sakura Yaprakları Efekti
+        function createPetals() {
+            const container = document.getElementById('petals');
+            const petalCount = window.innerWidth < 600 ? 15 : 30;
+
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (Math.random() * 3 + 2) + 's'; // 2-5 saniye
+                petal.style.animationDelay = Math.random() * 5 + 's';
+                petal.style.opacity = Math.random() * 0.7 + 0.3;
+                petal.style.transform = `scale(${Math.random() * 0.5 + 0.5})`;
+                container.appendChild(petal);
+            }
+        }
+
+        createPetals();
+
+        const rows = document.getElementById('rows');
+        const search = document.getElementById('search');
+        const category = document.getElementById('category');
+        const summary = document.getElementById('summary');
+
+        // Kategori filtresini doldur
+        const catSelect = document.getElementById('category');
+        for (const key in CATS) {
+            const option = document.createElement('option');
+            option.value = key;
+            option.textContent = CATS[key];
+            catSelect.appendChild(option);
+        }
+
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[c]));
+
+        function render() {
+            const q = search.value.trim().toLocaleLowerCase('tr');
+            const cat = category.value;
+
+            const list = MENU
+                .map((item, id) => ({ item, id }))
+                .filter(({ item }) => {
+                    const matchCat = (cat === 'all' || item.c === cat);
+                    const matchSearch = (`${item.n} ${item.d}`.toLocaleLowerCase('tr').includes(q));
+                    return matchCat && matchSearch;
+                });
+
+            rows.innerHTML = list.map(({ item, id }) => `
+                <tr>
+                    <td><strong>${esc(item.n)}</strong></td>
+                    <td>${esc(CATS[item.c])}</td>
+                    <td>${esc(item.d)}</td>
+                    <td>${esc(item.portion || '—')}</td>
+                    <td>${esc(item.cal || '—')}</td>
+                    <td class="price">${item.p} ₺</td>
+                    <td style="text-align: right;">
+                        <a href="detail.html?id=${id}" class="btn">Detay</a>
+                    </td>
+                </tr>
+            `).join('');
+
+            summary.textContent = `${list.length} / ${MENU.length} ürün listeleniyor.`;
+        }
+
+        search.addEventListener('input', render);
+        category.addEventListener('change', render);
+
+        // İlk yükleme
+        render();
+    </script>
+</body>
+</html>

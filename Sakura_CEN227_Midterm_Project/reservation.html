@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Sakura | Rezervasyon</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+
+        <a class="brand" href="index.html">🌸 SAKURA</a>
+
+        <nav>
+            <a href="index.html">Menü Listesi</a>
+            <a href="detail.html?id=0">Ürün Detayı</a>
+            <a href="reservation.html">Rezervasyon Formu</a>
+            <a href="table.html">Menü Tablosu</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <span class="eyebrow">Masa ayırtın</span>
+
+        <h1>Online Rezervasyon</h1>
+
+        <p>
+            Bilgilerinizi doldurun; form gönderilmeden önce temel doğrulamalar yapılır.
+        </p>
+
+        <form class="panel" id="bookingForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="name">Ad Soyad</label>
+                    <input
+                        id="name"
+                        name="name"
+                        required
+                        minlength="3"
+                        placeholder="Adınız Soyadınız"
+                    >
+                </div>
+
+                <div>
+                    <label for="phone">Telefon</label>
+                    <input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        required
+                        pattern="[0-9+() -]{10,}"
+                        placeholder="05XX XXX XX XX"
+                    >
+                </div>
+
+                <div>
+                    <label for="branch">Şube</label>
+                    <select id="branch" name="branch" required>
+                        <option value="">Şube seçiniz</option>
+                        <option>Adana Ziyapaşa Şubesi</option>
+                        <option>Adana Çukurova Şubesi</option>
+                        <option>İstanbul Nişantaşı Şubesi</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="guests">Kişi sayısı</label>
+                    <select id="guests" required>
+                        <option value="">Seçiniz</option>
+                        <option>2 Kişi</option>
+                        <option>3 Kişi</option>
+                        <option>4 Kişi</option>
+                        <option>6 Kişi</option>
+                        <option>2 Kişi — Omakase Şef Barı</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="date">Tarih</label>
+                    <input id="date" type="date" required>
+                </div>
+
+                <div>
+                    <label for="time">Saat</label>
+                    <select id="time" required>
+                        <option value="">Saat seçiniz</option>
+                        <option>12:30</option>
+                        <option>14:00</option>
+                        <option>19:00</option>
+                        <option>20:30</option>
+                        <option>21:45</option>
+                    </select>
+                </div>
+
+                <div class="full">
+                    <label for="note">
+                        Özel not / alerji (isteğe bağlı)
+                    </label>
+
+                    <textarea id="note" rows="3"></textarea>
+                </div>
+
+            </div>
+
+            <button class="btn" type="submit">
+                Rezervasyonu Onayla
+            </button>
+
+            <div class="notice" id="result" role="status"></div>
+
+        </form>
+
+    </main>
+
+    <footer>
+        © 2026 Sakura Japanese Restaurant
+    </footer>
+
+    <script>
+
+        const date = document.getElementById('date');
+        const today = new Date();
+
+        date.min = [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, '0'),
+            String(today.getDate()).padStart(2, '0')
+        ].join('-');
+
+
+        document.getElementById('bookingForm').addEventListener('submit', e => {
+
+            e.preventDefault();
+
+            if (!e.currentTarget.reportValidity()) return;
+
+            const data = Object.fromEntries(
+                new FormData(e.currentTarget).entries()
+            );
+
+            data.guests = document.getElementById('guests').value;
+            data.time = document.getElementById('time').value;
+            data.note = document.getElementById('note').value;
+
+
+            const saved = JSON.parse(
+                localStorage.getItem('sakuraReservations') || '[]'
+            );
+
+            saved.push({
+                ...data,
+                createdAt: new Date().toISOString()
+            });
+
+            localStorage.setItem(
+                'sakuraReservations',
+                JSON.stringify(saved)
+            );
+
+
+            const result = document.getElementById('result');
+
+            result.textContent = `Teşekkürler ${data.name}! ${data.branch} için ${data.date} tarihinde saat ${data.time} rezervasyon talebiniz kaydedildi. (Bu öğrenci projesi demosudur; gerçek rezervasyon gönderilmez.)`;
+
+            result.classList.add('show');
+
+            e.currentTarget.reset();
+
+
+            date.min = [
+                today.getFullYear(),
+                String(today.getMonth() + 1).padStart(2, '0'),
+                String(today.getDate()).padStart(2, '0')
+            ].join('-');
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Sakura | Ürün Detayı</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <a class="brand" href="index.html">🌸 SAKURA</a>
+
+        <nav>
+            <a href="index.html">Menü Listesi</a>
+            <a href="detail.html?id=0">Ürün Detayı</a>
+            <a href="reservation.html">Rezervasyon Formu</a>
+            <a href="table.html">Menü Tablosu</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <span class="eyebrow">Menü / Detay</span>
+
+        <h1>Lezzetin tüm detayları</h1>
+
+        <div id="detail" class="panel">
+            Ürün bilgileri yükleniyor...
+        </div>
+
+        <a class="btn secondary" href="index.html">
+            ← Menüye dön
+        </a>
+
+    </main>
+
+    <footer>
+        © 2026 Sakura Japanese Restaurant
+    </footer>
+
+    <script src="data.js"></script>
+
+    <script>
+        const params = new URLSearchParams(location.search);
+        const id = Number(params.get('id') || 0);
+        const item = window.MENU[id];
+        const root = document.getElementById('detail');
+
+        if (!item) {
+
+            root.innerHTML = '<p>Ürün bulunamadı. Menü sayfasından bir ürün seçebilirsiniz.</p>';
+
+        } else {
+
+            const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[c]));
+
+            root.innerHTML = `
+                <div class="detail-layout">
+
+                    <div>
+                        <img
+                            class="detail-image"
+                            src="${esc(item.img || '')}"
+                            alt="${esc(item.n)}"
+                            onerror="this.style.display='none'"
+                        >
+                    </div>
+
+                    <div>
+
+                        <span class="tag">${esc(CATS[item.c])}</span>
+
+                        <h2>${esc(item.n)}</h2>
+
+                        <p>${esc(item.d)}</p>
+
+                        <h2 class="price">${item.p} ₺</h2>
+
+                        <div class="specs">
+
+                            <div class="spec">
+                                <b>PORSİYON</b>
+                                ${esc(item.portion || 'Belirtilmemiş')}
+                            </div>
+
+                            <div class="spec">
+                                <b>ENERJİ</b>
+                                ${esc(item.cal || 'Belirtilmemiş')}
+                            </div>
+
+                        </div>
+
+                        <h3>Alerjen Bilgisi</h3>
+
+                        <p>
+                            ${(item.allergens || []).map(esc).join(' • ') || 'Belirtilmemiş'}
+                        </p>
+
+                        <h3>Şefin Notu</h3>
+
+                        <p>
+                            ${esc(item.note || 'Şefimizin günlük önerisi.')}
+                        </p>
+
+                        <a class="btn" href="reservation.html">
+                            Rezervasyon oluştur
+                        </a>
+
+                    </div>
+
+                </div>
+            `;
+        }
+    </script>
+
+</body>
+</html>
